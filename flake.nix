@@ -171,14 +171,16 @@
       # QEMU/KVM guests run under virt-manager on the laptops — one VM per
       # desktop environment, because desktops sharing an install (or a
       # $HOME) contaminate each other's cursors, fonts, and settings.
+      # Guests are desktop test beds, so they default to nixos-unstable with
+      # Home Manager master; the laptops stay on the stable release.
       mkVmHost =
         {
           hostname,
           desktop,
           desktopModule,
           profile ? hostname,
-          nixpkgsInput ? nixpkgs,
-          homeManagerInput ? home-manager,
+          nixpkgsInput ? inputs.nixpkgs-unstable,
+          homeManagerInput ? inputs.home-manager-unstable,
         }:
         mkHost {
           inherit
@@ -200,7 +202,7 @@
         gnome = ./modules/nixos/desktop-gnome-laptop.nix;
         cinnamon = ./modules/nixos/desktop-cinnamon-laptop.nix;
         cosmic = ./modules/nixos/desktop-cosmic-laptop.nix;
-        hyprland = ./modules/nixos/desktop-hyprland-laptop.nix;
+        hyprland = ./modules/nixos/desktop-hyprland-caelestia.nix;
       };
 
       mkFrameworkLaptopProfiles =
@@ -264,16 +266,18 @@
           enableNixarchy = true;
         })
         // {
-          # The GNOME guest keeps its historical name: the installed VM's
-          # hostname is baked in, and rebuild.sh matches on hostname.
-          # It tracks nixos-unstable as a preview of the next release; the
-          # laptops and other guests stay on stable.
+          # Plasma, the laptops' standard desktop, keeps the historical guest
+          # name; the other desktops get vm-<desktop>.
           qemu-vm = mkVmHost {
             hostname = "qemu-vm";
+            desktop = "plasma";
+            desktopModule = ./modules/nixos/desktop-plasma-vm.nix;
+          };
+
+          vm-gnome = mkVmHost {
+            hostname = "vm-gnome";
             desktop = "gnome";
             desktopModule = ./modules/nixos/desktop-gnome.nix;
-            nixpkgsInput = inputs.nixpkgs-unstable;
-            homeManagerInput = inputs.home-manager-unstable;
           };
 
           vm-cosmic = mkVmHost {
@@ -288,6 +292,14 @@
             desktopModule = ./modules/nixos/desktop-hyprland.nix;
           };
 
+          # The laptops' Hyprland rice: same Lua config and Caelestia shell.
+          vm-hyprland-riced = mkVmHost {
+            hostname = "vm-hyprland-riced";
+            desktop = "hyprland";
+            desktopModule = ./modules/nixos/desktop-hyprland-caelestia.nix;
+          };
+
+          # Nixarchy pins its own (unstable) nixpkgs and Home Manager.
           vm-nixarchy = mkVmHost {
             hostname = "vm-nixarchy";
             desktop = "nixarchy";

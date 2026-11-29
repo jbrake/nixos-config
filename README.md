@@ -81,9 +81,11 @@ Disposable VM profiles remain independent:
 
 | Output | Role | Status |
 | --- | --- | --- |
-| `qemu-vm` | GNOME guest under virt-manager | Available |
+| `qemu-vm` | Plasma guest under virt-manager | Available |
+| `vm-gnome` | GNOME guest | Available |
 | `vm-cosmic` | COSMIC guest | Available |
-| `vm-hyprland` | Hyprland guest | Available |
+| `vm-hyprland` | Stock Hyprland guest | Available |
+| `vm-hyprland-riced` | Hyprland + Caelestia guest | Available |
 | `vm-cinnamon` | Cinnamon guest | Available |
 | `framework-intel-core-ultra-nixarchy` | Nixarchy laptop trial | Experimental; separate upstream package pins |
 | `vm-nixarchy` | Nixarchy / Omarchy guest | Experimental; see [VM trial](docs/vm-guests.md#nixarchy-trial) |
@@ -92,7 +94,8 @@ Disposable VM profiles remain independent:
 
 - `flake.lock` pins Nixpkgs, Home Manager, Plasma Manager, Caelestia, hardware
   profiles, and the two AI CLI package sources.
-- Nixpkgs and Home Manager track NixOS 26.05. Physical hosts select the newest
+- Nixpkgs and Home Manager track NixOS 26.05; VM guests track nixos-unstable
+  with Home Manager master. Physical hosts select the newest
   kernel available on that stable branch for current Framework hardware.
 - Physical laptops add laptop, virtualization-host, workstation, emulation,
   backup, fingerprint, and desktop-state roles.

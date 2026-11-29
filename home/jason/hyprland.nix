@@ -1,11 +1,16 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
 
 let
+  # vm-hyprland-riced shares this rice; guests have no battery to show and
+  # should be paused from virt-manager rather than suspend themselves.
+  isGuest = osConfig.services.qemuGuest.enable;
+
   shortcutHelp = pkgs.writeShellApplication {
     name = "hyprland-shortcuts";
     runtimeInputs = [ pkgs.zenity ];
@@ -135,7 +140,7 @@ in
         persistent = true;
         showOnHover = false;
         workspaces.shown = 5;
-        status.showBattery = true;
+        status.showBattery = !isGuest;
       };
       launcher = {
         maxShown = 8;
@@ -215,11 +220,11 @@ in
           on-timeout = "${pkgs.hyprland}/bin/hyprctl dispatch dpms off";
           on-resume = "${pkgs.hyprland}/bin/hyprctl dispatch dpms on";
         }
-        {
-          timeout = 1200;
-          on-timeout = "${pkgs.systemd}/bin/systemctl suspend";
-        }
-      ];
+      ]
+      ++ lib.optional (!isGuest) {
+        timeout = 1200;
+        on-timeout = "${pkgs.systemd}/bin/systemctl suspend";
+      };
     };
   };
 

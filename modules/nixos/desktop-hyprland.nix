@@ -1,8 +1,8 @@
 { pkgs, ... }:
 
-# Hyprland for the vm-hyprland guest. This is the bare compositor plus a
-# usable starter kit; the actual rice (hyprland.conf, waybar, wallpaper,
-# animations) belongs in home-manager per-desktop config when it grows.
+# Stock Hyprland for the vm-hyprland guest: no config of our own, so Hyprland
+# generates its upstream example hyprland.lua on first login. The riced
+# counterpart is vm-hyprland-riced (desktop-hyprland-caelestia.nix).
 {
   programs.hyprland.enable = true;
 
@@ -26,10 +26,10 @@
 
   environment.systemPackages = with pkgs; [
     ghostty
-    # Hyprland's default config spawns kitty (SUPER+Q); keep it until a
-    # riced config takes over.
+    # What the generated example config launches: kitty (Super+Q),
+    # dolphin (Super+E), and hyprlauncher (Super+R).
+    hyprlauncher
+    kdePackages.dolphin
     kitty
-    waybar
-    wofi
   ];
 }

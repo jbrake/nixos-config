@@ -1,6 +1,6 @@
 { pkgs, ... }:
 
-# GNOME desktop for the qemu-vm guest. Deliberately lean compared to
+# GNOME desktop for the vm-gnome guest. Deliberately lean compared to
 # desktop-plasma.nix: no Steam, no KDE Connect, no app pile — the VM is a
 # sandbox, not a daily driver.
 {

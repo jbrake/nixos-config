@@ -1,7 +1,8 @@
 { pkgs, ... }:
 
-# Full Hyprland desktop for physical laptops. Home Manager owns the readable
-# Lua configuration and Caelestia shell; this module supplies system plumbing.
+# Full Hyprland desktop with the Caelestia shell, shared by the laptops and the
+# vm-hyprland-riced guest. Home Manager owns the readable Lua configuration and
+# Caelestia shell (home/jason/hyprland.nix); this module supplies system plumbing.
 {
   programs.hyprland = {
     enable = true;

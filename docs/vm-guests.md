@@ -6,16 +6,40 @@ avoids one desktop's cursor, font, display, or dconf state affecting another.
 Available targets:
 
 ```text
-qemu-vm       GNOME (nixos-unstable)
+qemu-vm       Plasma
+vm-gnome      GNOME
 vm-cosmic     COSMIC
-vm-hyprland   Hyprland
+vm-hyprland   Hyprland (stock upstream config)
+vm-hyprland-riced  Hyprland + Caelestia (the laptops' rice)
 vm-cinnamon   Cinnamon
 vm-nixarchy   Nixarchy (Omarchy desktop; experimental)
 ```
 
-`qemu-vm` tracks `nixos-unstable` with Home Manager master (the
-`nixpkgs-unstable` and `home-manager-unstable` inputs) as a preview of the next
-release. The other guests and the laptops stay on the stable release.
+The guests are desktop test beds, so they all track `nixos-unstable` with Home
+Manager master (the `nixpkgs-unstable` and `home-manager-unstable` inputs) to
+get the latest desktop releases. `vm-nixarchy` is the exception in mechanism
+only: it uses Nixarchy's own pinned unstable Nixpkgs and Home Manager. The
+laptops stay on the stable release.
+
+A GNOME guest installed before the rename still has the hostname `qemu-vm`.
+Move it to its new profile once, from inside the guest; later rebuilds pick
+`vm-gnome` up from the hostname:
+
+```bash
+./scripts/rebuild.sh vm-gnome
+```
+
+Don't rebuild that guest as `qemu-vm`: that would layer Plasma onto the GNOME
+install and home directory. Install a fresh VM for `qemu-vm` instead.
+
+`vm-hyprland` ships no Hyprland config: on first login Hyprland generates its
+upstream example `~/.config/hypr/hyprland.lua` (Super+Q kitty, Super+R
+launcher, Super+E files). `vm-hyprland-riced` runs the laptops' Lua config and
+Caelestia shell from `home/jason/hyprland.nix`, minus the battery indicator
+and idle suspend. See
+[Hyprland Defaults](desktop-switching.md#hyprland-defaults) for its keys.
+Both need the accelerated virtio video setup below; Hyprland is unusable on
+software rendering.
 
 ## Create a Guest
 
@@ -91,8 +115,9 @@ steps. This trial has not yet been performed.
 ## Nixarchy trial
 
 Nixarchy has its own pinned nixpkgs and Home Manager inputs because its desktop
-requires packages missing from NixOS 26.05. All other profiles retain their
-existing stable inputs. The trial reuses our base, Podman and guest configuration.
+requires packages missing from NixOS 26.05. The other guests use this
+repository's unstable inputs and the laptops stay on stable. The trial reuses
+our base, Podman and guest configuration.
 
 Build and launch from this repository (no ISO installation needed):
 

@@ -14,7 +14,8 @@ let
     "framework-intel-core-ultra"
   ];
 
-  isLaptopHyprland = desktop == "hyprland" && isLaptop;
+  # The laptops and the riced guest run Caelestia; vm-hyprland stays stock.
+  isCaelestiaHyprland = desktop == "hyprland" && (isLaptop || hostname == "vm-hyprland-riced");
 
   tone3000 = pkgs.callPackage ../../packages/tone3000.nix { };
 
@@ -53,7 +54,7 @@ in
     inputs.nixarchy.homeManagerModules.nixarchy
     { programs.nixarchy.enable = true; }
   ]
-  ++ lib.optionals isLaptopHyprland [
+  ++ lib.optionals isCaelestiaHyprland [
     inputs.caelestia-shell.homeManagerModules.default
     ./hyprland.nix
   ];
@@ -140,7 +141,7 @@ in
     // lib.optionalAttrs (desktop == "cosmic") {
       "inode/directory" = "com.system76.CosmicFiles.desktop";
     }
-    // lib.optionalAttrs isLaptopHyprland {
+    // lib.optionalAttrs isCaelestiaHyprland {
       "inode/directory" = "org.gnome.Nautilus.desktop";
     };
   };
@@ -166,7 +167,7 @@ in
     interactiveShellInit = ''
       set -g fish_greeting
     ''
-    + lib.optionalString isLaptopHyprland ''
+    + lib.optionalString isCaelestiaHyprland ''
       test -r ~/.local/state/caelestia/sequences.txt; and cat ~/.local/state/caelestia/sequences.txt
     '';
     shellAbbrs = {
