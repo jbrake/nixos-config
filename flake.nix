@@ -22,6 +22,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Home Manager's master branch tracks nixos-unstable. Hosts that opt into
+    # nixpkgs-unstable as their system package set pair with this instead of
+    # the release branch, so Home Manager modules match the NixOS modules.
+    home-manager-unstable = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     # Prebuilt executable index used by comma for running ad-hoc commands.
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
@@ -258,10 +266,14 @@
         // {
           # The GNOME guest keeps its historical name: the installed VM's
           # hostname is baked in, and rebuild.sh matches on hostname.
+          # It tracks nixos-unstable as a preview of the next release; the
+          # laptops and other guests stay on stable.
           qemu-vm = mkVmHost {
             hostname = "qemu-vm";
             desktop = "gnome";
             desktopModule = ./modules/nixos/desktop-gnome.nix;
+            nixpkgsInput = inputs.nixpkgs-unstable;
+            homeManagerInput = inputs.home-manager-unstable;
           };
 
           vm-cosmic = mkVmHost {

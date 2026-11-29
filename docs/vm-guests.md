@@ -6,12 +6,16 @@ avoids one desktop's cursor, font, display, or dconf state affecting another.
 Available targets:
 
 ```text
-qemu-vm       GNOME
+qemu-vm       GNOME (nixos-unstable)
 vm-cosmic     COSMIC
 vm-hyprland   Hyprland
 vm-cinnamon   Cinnamon
 vm-nixarchy   Nixarchy (Omarchy desktop; experimental)
 ```
+
+`qemu-vm` tracks `nixos-unstable` with Home Manager master (the
+`nixpkgs-unstable` and `home-manager-unstable` inputs) as a preview of the next
+release. The other guests and the laptops stay on the stable release.
 
 ## Create a Guest
 
