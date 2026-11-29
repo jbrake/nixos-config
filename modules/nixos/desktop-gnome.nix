@@ -15,15 +15,11 @@
   # GNOME stores display scale per (connector, mode) — it would silently
   # reset to 100% on every new window size. Text scaling survives resizes.
   # These are defaults, not locks; Settings can still override them.
-  # scale-monitor-framebuffer additionally unlocks fractional choices in
-  # Settings -> Displays if real display scaling is ever wanted.
-  services.desktopManager.gnome.extraGSettingsOverridePackages = [ pkgs.mutter ];
+  # Fractional choices in Settings -> Displays are built in as of mutter 51,
+  # which dropped the experimental-features key.
   services.desktopManager.gnome.extraGSettingsOverrides = ''
     [org.gnome.desktop.interface]
     text-scaling-factor=1.5
-
-    [org.gnome.mutter]
-    experimental-features=['scale-monitor-framebuffer']
   '';
 
   security.rtkit.enable = true;
